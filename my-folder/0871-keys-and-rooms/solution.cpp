@@ -1,27 +1,27 @@
 class Solution {
 public:
     bool canVisitAllRooms(vector<vector<int>>& rooms) {
-        int size = rooms.size();
-        vector<bool> visited (size, false);
-        stack<int> comingToVisit;
-        comingToVisit.push(0);
+        int n = rooms.size();
+        vector<bool> visited (n, false);
+        stack<int> toVisit;
+        toVisit.push(0);
         visited[0] = true;
         int count = 1;
 
-        while(!comingToVisit.empty()){
-            auto curr = comingToVisit.top();
-            comingToVisit.pop();
+        while(!toVisit.empty()){
+            auto curr = toVisit.top();
+            toVisit.pop();
             for(int key : rooms[curr]){
                 if(!visited[key]){
+                    toVisit.push(key);
                     visited[key] = true;
-                    comingToVisit.push(key);
-                    count++;
+                    ++count;
                 }
+                
+
             }
         }
-        return count == size;
-
+        return n == count;
+        
     }
 };
-
-// keys = [0,2]
