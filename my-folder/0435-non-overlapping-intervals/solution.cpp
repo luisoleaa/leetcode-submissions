@@ -6,11 +6,10 @@ public:
             return a[1] < b[1];
         });
         int count = 0;
-        int prevEnd = intervals[0][1];
-        //intervals should be ascending by end times now
+        int prevEnd = intervals[0][1]; // [1,2] its 2 
         for(int i = 1; i < intervals.size(); ++i){
             if(intervals[i][0] < prevEnd){
-                ++count;
+                count++;
             }else{
                 prevEnd = intervals[i][1];
             }
