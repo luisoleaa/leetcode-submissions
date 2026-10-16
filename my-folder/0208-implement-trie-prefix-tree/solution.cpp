@@ -2,53 +2,54 @@ class TrieNode{
     public:
     unordered_map<char, TrieNode*> children;
     bool endOfWord = false;
+
+
 };
 
 class Trie {
 public:
+
     TrieNode* root;
     Trie(){
         root = new TrieNode();
     }
-    
+
     void insert(string word) {
+        //checking if each letter is in the trie yet
         auto curr = root;
-        for(char c: word){
-            if(!curr->children.count(c)){
-                curr->children[c] = new TrieNode();
+        for(char c : word){
+            if(!(curr->children.count(c))){
+                curr->children[c] = new TrieNode(); 
             }
             curr = curr->children[c];
         }
         curr->endOfWord = true;
-        
+    
     }
     
     bool search(string word) {
         auto curr = root;
-        for(char c: word){
-            if(!curr->children.count(c)){
+        for(char c : word){
+            if(curr->children.count(c)){
+                curr = curr->children[c];
+            }else{
                 return false;
             }
-            curr = curr->children[c];
+            
         }
-        if(!curr->endOfWord){
-            return false;
-        }
-        return true;
-        
+        return curr->endOfWord;
+  
     }
     
     bool startsWith(string prefix) {
         auto curr = root;
         for(char c: prefix){
-            if(!curr->children.count(c)){
+            if(!(curr->children.count(c))){
                 return false;
             }
             curr = curr->children[c];
         }
         return true;
-   
-        
     }
 };
 
