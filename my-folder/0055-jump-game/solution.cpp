@@ -1,16 +1,19 @@
 class Solution {
 public:
     bool canJump(vector<int>& nums) {
-        int target = nums.size() - 1;
-        int farthest = 0;
+        int furthest = 0;
+        int target = nums.size() -1;
         for(int i = 0; i <= target; ++i){
-            if(i > farthest) return false;
-            farthest = max(farthest, i + nums[i]);
-            if(farthest >= target) return true;
+            if( i > furthest) return false;
+            furthest = max(furthest, nums[i] + i);
+            
+            if(furthest >= target){
+                return true;
+            }
+            
+
         }
-        return true;
-        
-        
-    }
+        return false;
+    }  
 };
 
