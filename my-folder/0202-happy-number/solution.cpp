@@ -4,24 +4,23 @@ public:
         //we take each digit somehow from n
         /// n =100000, n % 10
         int sum = 0;
-        int temp = n;
         int digit;
         unordered_map<int,int> memory;
         while(sum != 1){
             sum = 0;
-            if(memory[temp]!= 0){
+            if(!memory[n]){
+                memory[n]++;
+            }else{
                 return false;
             }
-            memory[temp]++;
-            while(temp > 0){
-                digit = temp % 10;
+            while(n > 0){
+                digit = n % 10;
+                n /= 10;
                 sum += digit * digit;
-                temp = temp / 10;
             }
-            temp = sum;
+            n = sum;
         }
         return true;
-
         
     }
 };
